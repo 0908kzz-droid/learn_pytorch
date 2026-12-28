@@ -60,7 +60,7 @@ python -m pip install matplotlib # 只是举例，requirements.txt 已经写好�
 ###  当前结构
 
 ```bash
-.
+nerve_nets
 ├── README.md
 ├── mnist
 │   └── MNIST
