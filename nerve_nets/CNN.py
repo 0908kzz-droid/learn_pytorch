@@ -1,4 +1,8 @@
 import  torch
+
+### 构造卷积层和全连接层
+### 在forward函数中前向传播
+
 class CNN(torch.nn.Module):
     # 构造函数
     def __init__(self):

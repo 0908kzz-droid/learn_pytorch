@@ -37,6 +37,7 @@ test_loader = data_utils.DataLoader(
 # print(train_loader)
 # print(test_loader)
 
+#///////////////创建CNN对象////////////////
 cnn = CNN()
 # 如果安装了cuda,可加上下一句
 cnn = cnn.cuda()
@@ -44,29 +45,53 @@ cnn = cnn.cuda()
 #==================损失函数================
 loss_func = torch.nn.CrossEntropyLoss()
 #==================优化函数==============================
-optimizer =torch.optim.SGD(cnn.parameters(), lr=0.01, momentum=0.9)
+optimizer =torch.optim.Adam(cnn.parameters(), lr=0.01)      # 传入cnn的所有参数，提交学习率
 
 # 遍历数组，enumerate()遍历函数
-for index ,(images,labels) in enumerate(train_loader):
-    # print(index)
-    # print(images)
-    # print(labels)
-    # cnn(images)
+# ===================训练过程========================
 
-    # 有cuda可以加下两句
+# epoch一次训练数据全部训练一遍
+#
+# for epoch in range(10):
+#     for index, (images, labels) in enumerate(train_loader):
+#         # print(index)
+#         # print(images)
+#         # print(labels)
+#         # cnn(images)
+#
+#         # 有cuda可以加下两句
+#         images = images.cuda()
+#         labels = labels.cuda()
+#
+#         # 前向传播
+#         outputs = cnn(images)
+#         # 传入输出层节点和其真实标签来计算损失函数
+#         loss = loss_func(outputs, labels)
+#         # 清空梯度
+#         optimizer.zero_grad()
+#         # 反向传播
+#         loss.backward()
+#         optimizer.step()
+#         print(
+#             "当前为第{}轮，当前批次为{}/{}，loss 为".format(epoch+1,index+1, len(train_data) // 64),
+#             loss.item()
+#         )
+#         if index+1 == 60:
+#             break
+#     break
+
+
+# =================测试集验证=======================
+loss_test = 0
+for index2,(images,labels) in enumerate(test_loader):
     images = images.cuda()
     labels = labels.cuda()
-
-    # 前向传播
     outputs = cnn(images)
-    # 传入输出层节点和其真实标签来计算损失函数
-    loss = loss_func(outputs, labels)
-    # 清空梯度
-    optimizer.zero_grad()
-    # 反向传播
-    loss.backward()
-    optimizer.step()
-    print("当前批次为{}/{}，loss 为".format(index+1,len(train_loader)//64),loss.item())
-
-
+    print(outputs)
+    # print(outputs.max(1))
+    print(outputs.size())
+    print(labels.size())
+    loss_test += loss_func(outputs, labels)
+    _,pred = outputs.data.max(1)
+    print(pred)
     break
